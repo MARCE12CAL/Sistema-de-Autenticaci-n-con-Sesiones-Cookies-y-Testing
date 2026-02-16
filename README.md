@@ -1,22 +1,22 @@
 # Sistema de Autenticación con Sesiones y Cookies
 
-## 📋 Descripción
+##  Descripción
 
 Sistema de autenticación completo desarrollado en PHP 8 siguiendo los principios de Programación Orientada a Objetos (POO) y patrones de diseño como MVC (Modelo-Vista-Controlador), Singleton y Active Record.
 
-## ✨ Características
+##  Características
 
-- ✅ Formulario de registro de usuarios
-- ✅ Formulario de inicio de sesión
-- ✅ Página de perfil de usuario (protegida por autenticación)
-- ✅ Funcionalidad "Recordarme" mediante cookies seguras
-- ✅ Panel de administración de sesiones activas
-- ✅ Cierre de sesión con eliminación de cookies y datos
-- ✅ Protección contra ataques de fuerza bruta
-- ✅ Tokens CSRF para protección de formularios
-- ✅ Contraseñas hasheadas con bcrypt
+-  Formulario de registro de usuarios
+-  Formulario de inicio de sesión
+-  Página de perfil de usuario (protegida por autenticación)
+-  Funcionalidad "Recordarme" mediante cookies seguras
+-  Panel de administración de sesiones activas
+-  Cierre de sesión con eliminación de cookies y datos
+-  Protección contra ataques de fuerza bruta
+-  Tokens CSRF para protección de formularios
+-  Contraseñas hasheadas con bcrypt
 
-## 🏗️ Arquitectura del Proyecto
+## Arquitectura del Proyecto
 
 ```
 auth-system/
@@ -81,14 +81,14 @@ auth-system/
 └── README.md
 ```
 
-## 🛠️ Requisitos
+##  Requisitos
 
 - PHP 8.0 o superior
 - MySQL 5.7 o superior / MariaDB 10.3+
 - Apache con mod_rewrite habilitado
 - Extensiones PHP: PDO, pdo_mysql, openssl, mbstring
 
-## 📦 Instalación
+##  Instalación
 
 ### 1. Clonar o copiar el proyecto
 
@@ -145,7 +145,7 @@ chmod -R 755 .
 chmod -R 777 storage/  # Si existiera
 ```
 
-## 🚀 Uso
+##  Uso
 
 ### Usuario Admin por defecto
 
@@ -169,7 +169,7 @@ chmod -R 777 storage/  # Si existiera
 | `/admin/sessions` | GET | Panel admin (solo admins) |
 | `/admin/sessions/force-logout` | POST | Forzar cierre de sesión |
 
-## 🔒 Características de Seguridad
+##  Características de Seguridad
 
 ### Contraseñas
 - Hash bcrypt con costo 12
@@ -195,7 +195,7 @@ chmod -R 777 storage/  # Si existiera
 - Prepared statements (prevención SQL injection)
 - Headers de seguridad HTTP
 
-## 🎨 Patrones de Diseño Implementados
+##  Patrones de Diseño Implementados
 
 1. **MVC (Model-View-Controller):** Separación de responsabilidades
 2. **Singleton:** Conexión única a base de datos
@@ -204,7 +204,7 @@ chmod -R 777 storage/  # Si existiera
 5. **Front Controller:** Punto de entrada único
 6. **Repository:** Abstracción de acceso a datos
 
-## ⚙️ Configuración
+## Configuración
 
 Las configuraciones principales están en `config/config.php`:
 
@@ -221,10 +221,10 @@ define('MAX_LOGIN_ATTEMPTS', 5);         // Intentos antes de bloqueo
 define('LOGIN_LOCKOUT_TIME', 900);       // 15 minutos de bloqueo
 ```
 
-## 📝 Licencia
+##  Licencia
 
 Este proyecto es de uso educativo para la materia de Herramientas de Desarrollo.
 
-## 👨‍💻 Autor
+## Autor
 
 Desarrollado como parte del curso de Herramientas de Desarrollo - UNIANDES
