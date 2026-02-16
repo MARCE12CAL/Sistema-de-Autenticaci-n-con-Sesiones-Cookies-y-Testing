@@ -1,0 +1,53 @@
+# Configuración de Apache para el Sistema de Autenticación
+# Redirecciona todas las peticiones al index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Establecer la base de reescritura
+    RewriteBase /
+    
+    # No reescribir archivos o directorios existentes
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Redirigir todo al index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Configuración de caracteres UTF-8
+AddDefaultCharset UTF-8
+
+# Configuración de tipos MIME
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType text/css css
+</IfModule>
+
+# Configuración de caché para archivos estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+</IfModule>
+
+# Configuración de seguridad
+<IfModule mod_headers.c>
+    # Protección contra XSS
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Protección contra clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Evitar sniffing de tipo MIME
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Política de referencia
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
